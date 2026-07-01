@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta th:replace="fragments/head" />
+<script src="js/catalogoYCarrito.js"></script>
+<title>Importaci&oacute;n</title>
+<link
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"></link>
+<link
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"></link>
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+	<style type="text/css">
+	body{
+	background-color: rgb(238, 255, 215);
+	}
+</style>
+</head>
+<body class="text-center">
+	<div>
+		<div th:replace="fragments/nav :: nav"></div>
+		<br /><br /><br />
+		<h1>IMPORTAR PRODUCTOS DE EXCEL</h1>
+		<h5 style="color: blue;">El formato de excel (s&oacute;lo .xls) debe sin cabeceras y sin m&aacute;s columnas de
+			las soportadas por la base de datos (6 columnas por orden:
+			id_categoria, nombre, descripcion, precio, stock, impuesto) El resto de datos se autocompletarán</h5>
+		<br />
+		<form th:action="@{/administracion/importarProductos}" method="post"
+			enctype="multipart/form-data">
+			<label class="form-label" for="customFile">Seleccione el
+				fichero Excel</label> <input type="file" class="form-control" name="file"
+				id="file" /> <input class="btn btn-primary"  type="submit" value="Importar" />
+		</form>
+	</div>
+	<div th:if="${confirmacion} != null">
+		<p th:text="${confirmacion}"></p>
+	</div>
+	<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

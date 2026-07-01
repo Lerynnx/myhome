@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta th:replace="fragments/head"/>
+<title>Terminar Compra</title>
+<link rel="canonical"
+	href="https://getbootstrap.com/docs/5.2/examples/checkout/">
+
+<link href="/docs/5.2/dist/css/bootstrap.min.css" rel="stylesheet"
+	integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor"
+	crossorigin="anonymous">
+
+<!-- Favicons -->
+<link rel="apple-touch-icon"
+	href="/docs/5.2/assets/img/favicons/apple-touch-icon.png"
+	sizes="180x180">
+<link rel="icon" href="/docs/5.2/assets/img/favicons/favicon-32x32.png"
+	sizes="32x32" type="image/png">
+<link rel="icon" href="/docs/5.2/assets/img/favicons/favicon-16x16.png"
+	sizes="16x16" type="image/png">
+<link rel="manifest" href="/docs/5.2/assets/img/favicons/manifest.json">
+<link rel="mask-icon"
+	href="/docs/5.2/assets/img/favicons/safari-pinned-tab.svg"
+	color="#712cf9">
+<link rel="icon" href="/docs/5.2/assets/img/favicons/favicon.ico">
+<meta name="theme-color" content="#712cf9">
+
+
+<style>
+.bd-placeholder-img {
+	font-size: 1.125rem;
+	text-anchor: middle;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	user-select: none;
+}
+
+@media ( min-width : 768px) {
+	.bd-placeholder-img-lg {
+		font-size: 3.5rem;
+	}
+}
+
+.b-example-divider {
+	height: 3rem;
+	background-color: rgba(0, 0, 0, .1);
+	border: solid rgba(0, 0, 0, .15);
+	border-width: 1px 0;
+	box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em
+		rgba(0, 0, 0, .15);
+}
+
+.b-example-vr {
+	flex-shrink: 0;
+	width: 1.5rem;
+	height: 100vh;
+}
+
+.bi {
+	vertical-align: -.125em;
+	fill: currentColor;
+}
+
+.nav-scroller {
+	position: relative;
+	z-index: 2;
+	height: 2.75rem;
+	overflow-y: hidden;
+}
+
+.nav-scroller .nav {
+	display: flex;
+	flex-wrap: nowrap;
+	padding-bottom: 1rem;
+	margin-top: -1px;
+	overflow-x: auto;
+	text-align: center;
+	white-space: nowrap;
+	-webkit-overflow-scrolling: touch;
+}
+</style>
+
+
+<!-- Custom styles for this template -->
+<link href="form-validation.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+	<div th:replace="fragments/nav :: nav"></div>
+	<div class="container">
+		<main>
+			<div class="py-5 text-center">
+				<h2>Terminar compra</h2>
+				<p class="lead">Compruebe que los datos son correctos (puede editar sus
+					datos en su perfil) y seleccione el método de
+					pago que prefiere</p>
+			</div>
+
+			<div class="row g-5">
+				<div class="col-md-5 col-lg-4 order-md-last">
+					<h4 class="d-flex justify-content-between align-items-center mb-3">
+						<span class="text-primary">Carrito</span>
+					</h4>
+					<ul class="list-group mb-3">
+						<li class="list-group-item d-flex justify-content-between lh-sm" th:each="ProductoCarritoVO : ${session.carrito}">
+							<div>
+								<h6 class="my-0" th:text="${ProductoCarritoVO.value.nombre}"></h6>
+								<small class="text-muted" th:text="'Cantidad: ' + ${ProductoCarritoVO.value.cantidad}"></small>
+							</div> <span class="text-muted"><span th:text="${ProductoCarritoVO.value.precio}"></span> &euro;</span>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-7 col-lg-8">
+					<h4 class="mb-3">Datos para el env&iacute;o</h4>
+					<form th:action="@{/comprar}" class="needs-validation" novalidate method="post">
+						<div class="row g-3">
+							<div class="col-sm-6">
+								<label for="firstName" class="form-label">Nombre</label>
+								<p id="firstName" th:text="${session.nombre}"></p>
+							</div>
+
+							<div class="col-sm-6">
+								<label for="lastName" class="form-label">Primer apellido</label>
+								<p id="lastName" th:text="${session.apellido1}"></p>
+							</div>
+
+							<div class="col-6">
+								<label for="telefono" class="form-label">Tel&eacute;fono</label>
+								<p id="telefono" th:text="${session.telefono}"></p>
+							</div>
+
+							<div class="col-6">
+								<label for="direccion" class="form-label">Calle</label>
+								<p id="direccion" th:text="${session.direccion}"></p>
+							</div>
+
+							<div class="col-6">
+								<label for="localidad" class="form-label">Localidad</label>
+								<p id="localidad" th:text="${session.localidad}"></p>
+							</div>
+
+							<div class="col-6">
+								<label for="provincia" class="form-label">Provincia</label>
+								<p id="provincia" th:text="${session.provincia}"></p>
+							</div>
+
+							<hr class="my-4">
+
+							<h4 class="mb-3">Pago</h4>
+
+						<div class="my-2">
+								<div class="form-check" th:each="MetodoPagoVO : ${mpago}">
+									<input th:id="${MetodoPagoVO.metodo_pago}" name="paymentMethod" type="radio" th:value="${MetodoPagoVO.metodo_pago}"
+										class="form-check-input" checked required> <label
+										class="form-check-label" th:for="${MetodoPagoVO.metodo_pago}" th:text="${MetodoPagoVO.metodo_pago}"></label>
+								</div>
+						</div>
+
+							<hr class="my-4">
+
+							<input class="w-100 btn btn-primary btn-lg" type="submit"  onclick="return confirm('&iquest;Terminar compra?')" value="Terminar compra"/>
+					</form>
+				</div>
+			</div>
+		</main>
+	</div>
+	<br /><br /><br /><br />
+	<div th:replace="fragments/footer :: footer"></div>
+
+
+	<script src="/docs/5.2/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2"
+		crossorigin="anonymous"></script>
+
+	<script src="form-validation.js"></script>
+
+</body>
+</html>

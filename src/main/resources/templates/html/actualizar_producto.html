@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html  lang="es">
+<head>
+<meta th:replace="fragments/head"/>
+<style type="text/css">
+body {
+	margin: 20px;
+	padding-top: 20px;
+	color: #2e323c;
+	background-color: rgb(213, 226, 255);
+	position: relative;
+	height: 100%;
+}
+
+.account-settings .user-profile {
+	margin: 0 0 1rem 0;
+	padding-bottom: 1rem;
+	text-align: center;
+}
+
+.account-settings .user-profile .user-avatar {
+	margin: 0 0 1rem 0;
+}
+
+.account-settings .user-profile .user-avatar img {
+	width: 90px;
+	height: 90px;
+	-webkit-border-radius: 100px;
+	-moz-border-radius: 100px;
+	border-radius: 100px;
+}
+
+.account-settings .user-profile h5.user-name {
+	margin: 0 0 0.5rem 0;
+}
+
+.account-settings .user-profile h6.user-email {
+	margin: 0;
+	font-size: 0.8rem;
+	font-weight: 400;
+	color: #9fa8b9;
+}
+
+.account-settings .about {
+	margin: 2rem 0 0 0;
+	text-align: center;
+}
+
+.account-settings .about h5 {
+	margin: 0 0 15px 0;
+	color: #007ae1;
+}
+
+.account-settings .about p {
+	font-size: 0.825rem;
+}
+
+.form-control {
+	border: 1px solid #cfd1d8;
+	-webkit-border-radius: 2px;
+	-moz-border-radius: 2px;
+	border-radius: 2px;
+	font-size: .825rem;
+	background: #ffffff;
+	color: #2e323c;
+}
+
+.card {
+	background: #ffffff;
+	-webkit-border-radius: 5px;
+	-moz-border-radius: 5px;
+	border-radius: 5px;
+	border: 0;
+	margin-bottom: 1rem;
+}
+</style>
+<title>Actualizar producto</title>
+</head>
+<body class="text-center">
+	<div th:replace="fragments/nav :: nav"></div>
+	<br />
+	<br />
+	<br />
+	<div class="container">
+		<div class="row gutters">
+			<div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-12">
+				<div class="card h-100">
+					<div class="card-body">
+						<div class="account-settings">
+							<div class="user-profile">
+								<div th:if="${session.prodc.imagen}!=null" class="user-avatar">
+									<img th:src="@{${session.prodc.imagen}}" alt="Imagen producto" />
+								</div>
+								<div th:if="${session.prodc.imagen}==null" class="user-avatar">
+									<img src="https://gamepedia.cursecdn.com/cnc_gamepedia_en/thumb/4/47/Placeholder.png/280px-Placeholder.png?version=8ef63d5fc22be7d7e974df8e09a08450" alt="Imagen por defecto" />
+								</div>
+								<br />
+								<div>
+									<form th:action="@{/administracion/gestProductos/actualizarImg}" method="post"
+										enctype="multipart/form-data">
+										<input type="file" name="file" id="file" /> <input
+											type="submit" value="Actualizar" />
+									</form>
+								</div>
+								<br />
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 col-12">
+				<div class="card h-100">
+					<form th:action="@{/administracion/gestProductos/actualizar}" th:object="${ProductoVO}" method="post">
+						<div class="card-body">
+							<div class="row gutters">
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="nombre">Nombre</label> <input type="text"
+											class="form-control" id="nombre" name="nombre"
+											th:value="${session.prodc.nombre}">
+									</div>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="id_categoria">Categoria</label> <input type="number"
+											class="form-control" id="id_categoria"  name="id_categoria" min="1"
+											th:value="${session.prodc.id_categoria}">
+									</div>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="descripcion">Descripcion</label> <input type="text"
+											class="form-control" id="descripcion" name="descripcion"
+											th:value="${session.prodc.descripcion}">
+									</div>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="precio">Precio</label> <input type="number" step="any" 
+											class="form-control" id="precio" name="precio"  min="0"
+											th:value="${session.prodc.precio}">
+									</div>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="stock">Stock</label> <input type="number"
+											class="form-control" id="stock" name="stock" min="0"
+											th:value="${session.prodc.stock}">
+									</div>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="impuesto">Impuesto</label> <input
+											type="number" class="form-control" id="impuesto" name="impuesto"  min="0" step="any" 
+											th:value="${session.prodc.impuesto}">
+									</div>
+								</div>
+							</div>
+							
+							<br /> <br />
+							<div class="row gutters">
+								<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+									<div class="text-right">
+										<a class="btn btn-secondary" th:href="@{/administracion/gestProductos}">Cancelar</a>
+										<input type="submit" value="Actualizar" id="submit" onclick="return confirm('&iquest;Seguro que quiere actualizar?') "
+											name="submit" class="btn btn-primary" />
+									</div>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+	<br /><br />
+	<div th:replace="fragments/footer :: footer"></div>
+</body>
+</body>
+</html>

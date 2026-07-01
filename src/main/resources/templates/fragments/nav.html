@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+	<div th:fragment="nav">
+		<div id="mySidebar" class="sidebar">
+			<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a><div th:each="OpcionesNavVO : ${session.nav}">
+				<a
+					th:href="@{${OpcionesNavVO.url_opcion}}"
+					th:text="${OpcionesNavVO.nombre_opcion}"></a>
+			</div>
+			<hr/>
+			<hr/>
+			<a th:if="${session.id_rol}==3" href="/login">Iniciar
+					sesi&oacute;n</a> <a th:if="${session.id_rol}!=3"
+					href="/login/cerrarSesion">Cerrar Sesi&oacute;n</a> <a 
+					href="/registro">Registrarse</a><br/><br/>
+		</div>
+		<div id="main">
+			<button class="openbtn" onclick="openNav()">
+				☰ Men&uacute;
+			</button>
+		</div>
+			<div
+				style="text-align: center;">
+				<img class="btns" style="width: 350px;" src="/images/logoClaro.png" alt="My Home" />
+				
+			</div>
+
+		<script>
+			function openNav() {
+				document.getElementById("mySidebar").style.width = "250px";
+				document.getElementById("main").style.marginLeft = "250px";
+			}
+
+			function closeNav() {
+				document.getElementById("mySidebar").style.width = "0";
+				document.getElementById("main").style.marginLeft = "0";
+			}
+		</script>
+	</div>
+</body>
+</html>

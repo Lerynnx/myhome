@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta th:replace="fragments/head" />
+<script src="js/catalogoYCarrito.js"></script>
+<title>Cat&aacute;logo</title>
+<link
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"></link>
+<link
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"></link>
+<script type="text/javascript"
+	src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript"
+	src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<style type="text/css">
+body {
+	background: #eee
+}
+
+.ratings i {
+	font-size: 16px;
+	color: red
+}
+
+.strike-text {
+	color: red;
+	text-decoration: line-through
+}
+
+.product-image {
+	width: 100%
+}
+
+.dot {
+	height: 7px;
+	width: 7px;
+	margin-left: 6px;
+	margin-right: 6px;
+	margin-top: 3px;
+	background-color: blue;
+	border-radius: 50%;
+	display: inline-block
+}
+
+.spec-1 {
+	color: #938787;
+	font-size: 15px
+}
+
+h5 {
+	font-weight: 400
+}
+
+.para {
+	font-size: 16px
+}
+</style>
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script
+	src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-1b93190375e9ccc259df3a57c1abc0e64599724ae30d7ea4c6877eb615f89387.js"></script>
+
+</head>
+<body class="text-center">
+	<div>
+		<div th:replace="fragments/nav :: nav"></div>
+		<div class="container mt-5 mb-5">
+			<div class="d-flex justify-content-center row">
+				<div class="col-md-10">
+					<div class="row p-2 bg-white border rounded">
+						<h4>Filtros</h4>
+						<div class="filter filter-basic">
+							<div class="filter-nav">
+								<a class="btn btn-success active" th:href="@{/?categ=0}">Todo</a>
+							<span th:each="CategoriaVO : ${categorias}">
+								<a class="btn btn-primary" th:title="${CategoriaVO.descripcion}"
+									th:href="@{'/?categ=' + ${CategoriaVO.id}}"
+									th:text="${CategoriaVO.nombre}"></a>
+							</span>
+							</div>
+							<br />
+							<form action="/palabra" method="get" class="input-group rounded">
+								<input type="search" class="form-control rounded"
+									placeholder="Buscar por palabras clave" aria-label="Buscar"
+									aria-describedby="search-addon" name="palabra" /> <span
+									class="input-group-text border-0" id="buscar"> <input
+									type="submit" value="Buscar"><a
+									style="padding-left: 20px" href="/palabraDel"><i
+										class="fas fa-xmark"></i></a>
+								</span>
+							</form>
+							<br />
+							<form action="/?page=1" method="get">
+								<input type="number" name="preciomax" id="preciomax" min="1"
+									max="9999" value="1" step="any" /> <input type="submit"
+									value="Limitar por precio m&aacute;ximo"><a
+									style="padding-left: 20px" href="/precioDel"><i
+									class="fas fa-xmark"></i></a>
+							</form>
+							<form action="/?page=1" method="get">
+								<br /> <select name="select">
+									<option value="5" selected>5</option>
+									<option value="10">10</option>
+									<option value="20">20</option>
+									<option value="30">30</option>
+								</select> <input type="submit" value="Productos por p&aacute;gina">
+							</form>
+						</div>
+					</div>
+					<br/>
+					<div th:each="ProductoVO : ${lista}">
+						<div class="row p-2 bg-white border rounded">
+							<div class="col-md-3 mt-1">
+								<a
+									th:href="@{'detalle_producto?img=' + ${ProductoVO.imagen} + '&nombre=' + ${ProductoVO.nombre} + '&desc=' + ${ProductoVO.descripcion} + '&stock=' + ${ProductoVO.stock} + '&precio=' + ${ProductoVO.precio} + '&aviable=' + ${ProductoVO.stock} + '&id=' + ${ProductoVO.id}}">
+									<img th:src="@{${ProductoVO.imagen}}" alt="Imagen producto"
+									class="img-fluid img-responsive rounded product-image">
+								</a>
+							</div>
+							<div class="col-md-6 mt-1">
+								<h4 th:text="${ProductoVO.nombre}"></h4>
+								<p th:text="${ProductoVO.descripcion}"
+									class="text-justify text-truncate para mb-0"></p>
+								<br /> <input th:if="${ProductoVO.stock}>0" type="number" th:name="canti+${ProductoVO.id}"
+									th:id="canti+${ProductoVO.id}" min="1"
+									th:max="${ProductoVO.stock}" value="1" />
+							</div>
+							<div
+								class="align-items-center align-content-center col-md-3 border-left mt-1">
+								<h4 class="mr-1" th:text="${ProductoVO.precio}+'&euro;'"></h4>
+								<marquee th:if="${ProductoVO.stock}>3"><h5 class="mr-1" th:text="'Stock: ' + ${ProductoVO.stock}"></h5></marquee>
+								<marquee th:if="${ProductoVO.stock}<=3"><h5 style="color: red;" class="mr-1" th:text="'Stock: ' + ${ProductoVO.stock}"></h5></marquee>
+								<div class="d-flex flex-column mt-4">
+									<a
+										th:href="@{'detalle_producto?img=' + ${ProductoVO.imagen} + '&nombre=' + ${ProductoVO.nombre} + '&desc=' + ${ProductoVO.descripcion} + '&stock=' + ${ProductoVO.stock} + '&precio=' + ${ProductoVO.precio} + '&aviable=' + ${ProductoVO.stock} + '&id=' + ${ProductoVO.id}}"
+										class="btn btn-primary btn-sm">DETALLES</a> <a th:if="${ProductoVO.stock}>0"
+										th:href="@{'add?id=' + ${ProductoVO.id} + '&nombre=' + ${ProductoVO.nombre} + '&aviable=' + ${ProductoVO.stock} + '&precio=' + ${ProductoVO.precio} + '&desc=' + ${ProductoVO.descripcion} + '&img=' + ${ProductoVO.imagen} }"
+										th:id="add+${ProductoVO.id}"
+										th:onclick="addCantidad([[(${ProductoVO.id})]])"
+										class="btn btn-outline-primary btn-sm mt-2">A&Ntilde;ADIR
+										AL CARRITO</a>
+										<p th:if="${ProductoVO.stock}<=0">No disponible en este momento.</p>
+								</div>
+							</div>
+						</div>
+						<br/>
+					</div>
+					<div th:if="${session.pagina}>2">
+						<a
+							th:href="@{'/?page=' + ${session.pagina -2} + '&total=' + ${total}+ '&op=a'}"><img
+							style="width: 80px; float: left;" alt="Anterior"
+							src="https://cdn.pixabay.com/photo/2012/04/02/15/54/arrow-24816_960_720.png"></a>
+					</div>
+					<div th:if="${numPaginas} >= ${session.pagina}">
+						<a
+							th:href="@{'/?page=' + ${session.pagina} + '&total=' + ${total}+ '&op=s'}"><img
+							style="width: 80px; padding: 2px; float: right;" alt="Siguiente"
+							src="https://cdn.pixabay.com/photo/2012/04/02/15/56/button-24822_960_720.png"></a>
+					</div>
+					<div>
+						<h5 class="mr-1" th:text="${session.pagina-1} + '/' + ${numPaginas}"></h5>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

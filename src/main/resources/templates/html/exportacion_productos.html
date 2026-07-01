@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta th:replace="fragments/head" />
+<script src="js/catalogoYCarrito.js"></script>
+<title>Exportaci&oacute;n</title>
+<link
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"></link>
+<link
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"></link>
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style type="text/css">
+	body{
+	background-color: rgb(213, 226, 255);
+	}
+</style>
+</head>
+<body class="text-center">
+	<div>
+		<div th:replace="fragments/nav :: nav"></div>
+		<br/><br />
+		<br/>
+		<h1>EXPORTAR PRODUCTOS DE EXCEL</h1>
+		<br/>
+		<a class="btn btn-primary" th:href="@{/administracion/exportarProductos?accion=e}">Exportar</a>
+	</div>
+	<div th:if="${confirmacion} != null">
+		<p th:text="${confirmacion}"></p>
+	</div>
+	<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

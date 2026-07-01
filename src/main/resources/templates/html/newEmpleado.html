@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html  lang="es">
+<head>
+<meta th:replace="fragments/head"/>
+<style type="text/css">
+body {
+	margin: 20px;
+	padding-top: 40px;
+	color: #2e323c;
+	position: relative;
+	height: 100%;
+	background-color: rgb(238, 255, 215);
+}
+
+.account-settings .user-profile {
+	margin: 0 0 1rem 0;
+	padding-bottom: 1rem;
+	text-align: center;
+}
+
+.account-settings .user-profile .user-avatar {
+	margin: 0 0 1rem 0;
+}
+
+.account-settings .user-profile .user-avatar img {
+	width: 90px;
+	height: 90px;
+	-webkit-border-radius: 100px;
+	-moz-border-radius: 100px;
+	border-radius: 100px;
+}
+
+.account-settings .user-profile h5.user-name {
+	margin: 0 0 0.5rem 0;
+}
+
+.account-settings .user-profile h6.user-email {
+	margin: 0;
+	font-size: 0.8rem;
+	font-weight: 400;
+	color: #9fa8b9;
+}
+
+.account-settings .about {
+	margin: 2rem 0 0 0;
+	text-align: center;
+}
+
+.account-settings .about h5 {
+	margin: 0 0 15px 0;
+	color: #007ae1;
+}
+
+.account-settings .about p {
+	font-size: 0.825rem;
+}
+
+.form-control {
+	border: 1px solid #cfd1d8;
+	-webkit-border-radius: 2px;
+	-moz-border-radius: 2px;
+	border-radius: 2px;
+	font-size: .825rem;
+	background: #ffffff;
+	color: #2e323c;
+}
+
+.card {
+	background: #ffffff;
+	-webkit-border-radius: 5px;
+	-moz-border-radius: 5px;
+	border-radius: 5px;
+	border: 0;
+	margin-bottom: 1rem;
+}
+</style>
+<title>Nuevo Usuario</title>
+</head>
+<body class="text-center">
+	<div th:replace="fragments/nav :: nav"></div>
+	<br />
+	<br />
+	<h1 class="mb-2 text-primary">CREAR USUARIO</h1>
+	<div class="container">
+		<div class="row gutters">
+				<div class="card h-100">
+					<form th:action="@{/administracion/gestUsuarios/crear}" th:object="${UsuarioVO}" method="post">
+						<div class="card-body">
+							<div class="row gutters">
+								<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+									<h6 class="mb-2 text-primary">Datos personales</h6>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="nombre">Nombre</label> <input type="text"
+											class="form-control" id="nombre" name="nombre" required="required">
+									</div>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="apellido1">Apellido1</label> <input type="text"
+											class="form-control" id="apellido1"  name="apellido1" required="required">
+									</div>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="apellido2">Apellido2</label> <input type="text"
+											class="form-control" id="apellido2" name="apellido2" required="required">
+									</div>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="eMail">Email</label> <input type="email"
+											class="form-control" id="email" name="email" required="required">
+									</div>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="telefono">Phone</label> <input type="number"
+											class="form-control" id="telefono" name="telefono" required="required">
+									</div>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="dni">DNI</label> <input type="text"
+											class="form-control" id="dni" name="dni" required="required">
+									</div>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="id_rol">Rol</label> <input  th:if="${session.nombre != 'admin'}" type="number" min="1" max="3"
+											class="form-control" id="id_rol" name="id_rol" required="required"> <input  th:if="${session.nombre == 'admin'}" type="number" min="1" max="4"
+											class="form-control" id="id_rol" name="id_rol" required="required">
+									</div>
+								</div>
+							</div>
+							<div class="row gutters">
+								<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+									<h6 class="mt-3 mb-2 text-primary">Direcci&oacute;n</h6>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="direccion">Calle</label> <input
+											type="name" class="form-control" id="direccion" name="direccion" required="required">
+									</div>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="localidad">Localidad</label> <input type="text"
+											class="form-control" id="localidad" name="localidad" required="required">
+									</div>
+								</div>
+								<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+									<div class="form-group">
+										<label for="provincia">Provincia</label> <input type="text"
+											class="form-control" id="provincia" name="provincia" required="required">
+									</div>
+								</div>
+							</div>
+							<br /> <br />
+							<div class="row gutters">
+								<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+									<div class="text-right">
+										<input type="submit" value="Crear" id="submit" onclick="return confirm('&iquest;Seguro que quiere crear este usuario?')"
+											name="submit" class="btn btn-primary" />
+										<a class="btn btn-secondary" th:href="@{/administracion/gestClientes}">Cancelar</a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	<br /><br />
+	<div th:replace="fragments/footer :: footer"></div>
+</body>
+</body>
+</html>
